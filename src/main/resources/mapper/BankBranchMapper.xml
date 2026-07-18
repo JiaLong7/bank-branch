@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.szyh.ic.bankbranch.mapper.BankBranchMapper">
+
+    <!-- 获取拼音列为空的行（用于回填） -->
+    <select id="selectAllNeedPinyin" resultType="com.szyh.ic.bankbranch.entity.BankBranch">
+        SELECT id, branch_name
+        FROM bank_branch
+        WHERE branch_name_pinyin IS NULL
+           OR branch_name_pinyin = ''
+    </select>
+
+    <!-- 批量更新拼音列 -->
+    <update id="batchUpdatePinyin" parameterType="list">
+        <foreach collection="list" item="item" separator=";">
+            UPDATE bank_branch
+            SET branch_name_pinyin = #{item.branchNamePinyin},
+                branch_name_pinyin_short = #{item.branchNamePinyinShort}
+            WHERE id = #{item.id}
+        </foreach>
+    </update>
+
+</mapper>

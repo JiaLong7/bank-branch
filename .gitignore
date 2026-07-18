@@ -1,0 +1,27 @@
+# Maven
+target/
+*.jar
+*.war
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+*.class
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Lucene 索引文件（运行期生成）
+data/lucene-index/
+
+# 日志
+logs/
+*.log
+
+# 环境配置（用户自行修改）
+application-local.yml

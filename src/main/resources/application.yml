@@ -1,0 +1,60 @@
+server:
+  port: 8089
+
+spring:
+  application:
+    name: bank-branch
+
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/demo1?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&useSSL=false
+    username: root
+    password: 123456
+
+    druid:
+      # 连接池配置
+      initial-size: 8
+      min-idle: 8
+      max-active: 30
+      max-wait: 60000
+      # 监控统计
+      stat-view-servlet:
+        enabled: false
+      filter:
+        stat:
+          log-slow-sql: true
+          slow-sql-millis: 200
+        wall:
+          enabled: true
+
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  configuration:
+    # 下划线转驼峰
+    map-underscore-to-camel-case: true
+    # 控制台打印SQL（开发环境可开启）
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    banner: false
+
+# Springdoc / Knife4j API文档
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+  packages-to-scan: com.szyh.ic.bankbranch.controller
+
+logging:
+  level:
+    com.szyh.ic.bankbranch: DEBUG
+    com.baomidou.mybatisplus: INFO
+
+# ========== Lucene 搜索配置 ==========
+bank-branch:
+  lucene:
+    # 索引文件存储路径（支持相对路径和绝对路径）
+    index-path: data/lucene-index
+    # 自动重建索引间隔（毫秒），默认 5 分钟
+    rebuild-interval-ms: 300000
